@@ -1,0 +1,1 @@
+Deploy this folder as a Vercel project (framework preset Other). Set OPENAI_API_KEY in Vercel environment variables and optionally OPENAI_MODEL. Redeploy. Enable rate limiting for /api/ask before public launch; this code does not implement distributed rate limiting. Never commit API keys.
