@@ -70,7 +70,9 @@ a:hover { color: var(--accent); }
 }
 
 /* Left column */
-.me { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 48px; }
+.me { display: flex; flex-direction: column; gap: 14px; }
+/* The column only sticks on screens tall enough to show all three photos. */
+@media (min-height: 1060px) { .me { position: sticky; top: 48px; } }
 .me h1 {
   font-family: var(--font-display);
   font-style: italic;
@@ -84,6 +86,43 @@ a:hover { color: var(--accent); }
 .me .small { margin-top: 6px; }
 .me nav { margin-top: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .me nav a { overflow-wrap: anywhere; }
+
+/* Scrapbook photos */
+.pics { margin-top: 30px; display: flex; flex-direction: column; align-items: flex-start; }
+.pic {
+  position: relative;
+  margin: 0;
+  width: 200px;
+  background: var(--card);
+  padding: 10px 10px 12px;
+  border-radius: 4px;
+  box-shadow: 0 8px 18px rgba(59, 23, 48, 0.14);
+  transform: rotate(-4deg);
+}
+.pic::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: calc(50% - 32px);
+  width: 64px;
+  height: 22px;
+  background: rgba(184, 31, 85, 0.28);
+  transform: rotate(-6deg);
+}
+.pic img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--grid);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.pic figcaption { margin-top: 8px; font-size: 0.875rem; line-height: 1.4; color: var(--muted); text-align: center; }
+.pic:nth-child(2) { width: 190px; margin: -8px 0 0 122px; transform: rotate(5deg); }
+.pic:nth-child(2)::before { transform: rotate(4deg); }
+.pic:nth-child(3) { margin: -6px 0 0 18px; transform: rotate(-2deg); }
+.pic:nth-child(3)::before { transform: rotate(-3deg); }
 
 /* Right column */
 main { display: flex; flex-direction: column; gap: 52px; min-width: 0; }
@@ -171,6 +210,8 @@ footer { border-top: 1px dashed var(--muted); padding-top: 20px; }
 @media (max-width: 900px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .me { position: static; }
+  .pics { flex-direction: row; flex-wrap: wrap; gap: 28px 20px; margin-top: 34px; }
+  .pic, .pic:nth-child(2), .pic:nth-child(3) { width: min(200px, 44%); margin: 0; }
 }
 </style>
 </head>
@@ -208,6 +249,24 @@ footer { border-top: 1px dashed var(--muted); padding-top: 20px; }
         <a href="https://www.linkedin.com/in/claraczhang" target="_blank" rel="noopener noreferrer">linkedin</a>
         <a href="https://github.com/clara-zhang-5" target="_blank" rel="noopener noreferrer">github</a>
       </nav>
+
+      <!-- PHOTOS: put three square-ish pictures in a "photos" folder next to this file,
+           named photo-1.jpg, photo-2.jpg and photo-3.jpg (or change the src below).
+           Then edit each alt (describes the picture) and figcaption (the handwritten line). -->
+      <div class="pics" aria-label="Photos">
+        <figure class="pic">
+          <img src="photos/photo-1.jpg" alt="Clara and Brett at Versigent">
+          <figcaption>Last day at the Versigent office</figcaption>
+        </figure>
+        <figure class="pic">
+          <img src="photos/photo-2.jpg" alt="Clara at the exploretech.la main event">
+          <figcaption>exploretech.la '26 main event</figcaption>
+        </figure>
+        <figure class="pic">
+          <img src="photos/photo-3.jpg" alt="Clara and Kaitlyn holding drinks">
+          <figcaption>My roommate and I hosting our very first matcha café together</figcaption>
+        </figure>
+      </div>
     </header>
 
     <main>
